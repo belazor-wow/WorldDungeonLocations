@@ -1,5 +1,5 @@
 SELECT
-    CONCAT('    [', q.ID, '] = { ', GROUP_CONCAT(DISTINCT q.spellID SEPARATOR ', '), ' }, -- ', q.name) AS result
+    CONCAT('    [', q.ID, '] = { ', GROUP_CONCAT(DISTINCT q.spellID SEPARATOR ', '), ' }, -- ', ANY_VALUE(q.name)) AS result
 FROM (
     SELECT -- dungeon teleports
         ji.ID,
@@ -30,4 +30,4 @@ UNION ALL
         s.NameSubtext_lang IS NOT NULL AND s.Description_lang LIKE 'Teleport to the entrance of %'
 ) q
 GROUP BY q.ID
-ORDER BY q.categoryOrder, q.ID
+ORDER BY MIN(q.categoryOrder), q.ID

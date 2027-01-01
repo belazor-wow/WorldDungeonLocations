@@ -3,8 +3,8 @@ SELECT
         '    { journalInstanceID = ', ji.ID,
         ', areaPoiID = ', apoi.ID,
         ', atlasName = ', CASE WHEN apoi.UiTextureAtlasMemberID = 6091 THEN '"Dungeon"' ELSE '"Raid"' END,
-        ', pos0 = ', apoi.Pos_0,
-        ', pos1 = ', apoi.Pos_1,
+        ', pos0 = ', ROUND(apoi.Pos_0, 3),
+        ', pos1 = ', ROUND(apoi.Pos_1, 3),
         ', continentID = ', apoi.ContinentID,
         CASE WHEN pc.RaceMasks_0 < 0 THEN ', faction = "Alliance"' WHEN pc.RaceMasks_0 > 0 THEN ', faction = "Horde"' ELSE '' END,
         ' }, -- ', ji.Name_lang) AS data
